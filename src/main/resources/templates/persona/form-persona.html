@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Gestión de Personas</title>
+</head>
+<body>
+	<h2>Formulario de Registro</h2>
+	<p> <a href="javascript:history.go(-1)">Regresar</a> </p>
+
+	<form id="f1" th:action="@{/persona/procesar}" th:object=${persona} method="post">
+		<p>
+			<label>ID: </label> <input type="text" th:field="*{id}"
+				readonly="readonly" />
+		</p>
+		<p>
+			<label>NOMBRE: </label> <input type="text" th:field="*{nombre}"
+				required="required" />
+		</p>
+		<p>
+			<label>APELLIDO: </label> <input type="text" th:field="*{apellido}"
+				required="required" />
+		</p>
+		<p>
+			<label>FEC. NAC.: </label> <input type="date" th:field="*{fec_nac}" required="required" />
+		</p>
+		<p>
+			<label>SUELDO: </label> <input type="text" th:field="*{sueldo}" required="required"/>
+		</p>
+		<p>
+			<input type="submit" value="Guardar" />
+		</p>
+	</form>
+</body>
+</html>
